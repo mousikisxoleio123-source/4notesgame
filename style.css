@@ -1,0 +1,458 @@
+body {
+    font-family: Verdana, Geneva, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    transition: background-image 0.5s ease-in-out;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    background-image: url('fonto1.png');
+    /* Γενική σκιά κειμένου για καλύτερη αναγνωσιμότητα */
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2); 
+}
+
+/* Λογότυπο: favicon.png (πάνω δεξιά, 120px) */
+#logo-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+}
+
+#logo-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Λογότυπο Εφαρμογής: 4noteslog.png (πάνω από το πλαίσιο) */
+#app-logo-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#app-logo {
+    max-width: 200px; 
+    height: auto;
+    display: block;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    
+    /* Συνδυασμός απαλού Μωβ και Γαλάζιου με γραμμική διαβάθμιση */
+    background-image: none; 
+    background: linear-gradient(to bottom, 
+        rgba(216, 191, 216, 0.9) 0%,   /* Απαλό Μωβ (Thistle) 90% opacity */
+        rgba(173, 216, 230, 0.9) 100%  /* Απαλό Γαλάζιο (Light Blue) 90% opacity */
+    );
+    
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4); 
+}
+
+.image-frame {
+    /* Εντονότερο πλαίσιο για την εικόνα */
+    border: 3px solid #333; 
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+#noteImage {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.note-buttons-container {
+    display: flex;
+    /* Μείωση gap από 20px σε 10px */
+    gap: 10px; 
+    margin-bottom: 20px;
+}
+
+/* 3D Στυλ για τα κουμπιά νοτών */
+.note-button {
+    font-size: 1.2em;
+    padding: 15px 25px;
+    cursor: pointer;
+    border: none; 
+    border-radius: 8px; 
+    /* Χρώμα κειμένου σε βυσσινί */
+    color: #800080; 
+    font-weight: bold;
+    
+    /* Gradient: Ίδια χρώματα με το φόντο αλλά πλήρης αδιαφάνεια */
+    background: linear-gradient(to bottom, 
+        rgb(216, 191, 216) 0%, 
+        rgb(173, 216, 230) 100%
+    );
+    
+    /* Σκιά για το 3D εφέ (Raised state) */
+    box-shadow: 0 4px 0 0 #5f4e66; /* Σκούρο μωβ σκιά */
+    transition: all 0.1s ease;
+    margin-bottom: 4px; 
+}
+
+.note-button:hover {
+    /* Ελαφριά αλλαγή στο hover */
+    background: linear-gradient(to bottom, 
+        rgb(226, 201, 226) 0%, 
+        rgb(183, 226, 240) 100%
+    );
+}
+
+.note-button:active {
+    /* Pressed state: Αφαιρούμε τη σκιά και μετακινούμε το κουμπί */
+    box-shadow: 0 0 0 0 #5f4e66; 
+    transform: translateY(4px); 
+}
+
+.note-button.selected {
+    /* Όταν είναι επιλεγμένο: γίνεται επίπεδο και πράσινο */
+    background-color: lightgreen;
+    border: 2px solid green;
+    box-shadow: 0 0 0 0 green;
+    transform: translateY(0);
+    margin-bottom: 4px; 
+    color: #800080; 
+}
+
+
+/* ΑΛΛΑΓΕΣ ΣΤΟ ACTION BUTTONS CONTAINER ΓΙΑ ΤΟΠΟΘΕΤΗΣΗ */
+.action-buttons-container {
+    display: flex;
+    /* Ωθεί τα στοιχεία στις άκρες: Αριστερό | Κέντρο | Δεξί Group */
+    justify-content: space-between; 
+    align-items: center;
+    /* Μείωση max-width σε 280px */
+    width: 100%; 
+    max-width: 280px; 
+    margin-bottom: 20px;
+    padding: 0 10px; 
+}
+
+.right-aligned-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* 3D Στυλ για όλα τα Action Buttons (κείμενο και icon) */
+.action-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    border: none; 
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    font-weight: bold;
+    box-shadow: 0 4px 0 0 #666; 
+    margin-bottom: 4px;
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-button:active {
+    box-shadow: 0 0 0 0 #666;
+    transform: translateY(4px);
+}
+
+/* Στυλ για τα κουμπιά με εικονίδια (Icon Buttons: Από την αρχή, Ξανά, Επόμενο) */
+.icon-button {
+    width: 50px; 
+    height: 50px;
+    padding: 0;
+    box-shadow: 0 4px 0 0 #5f4e66; 
+    background: linear-gradient(to bottom, 
+        rgb(216, 191, 216) 0%, 
+        rgb(173, 216, 230) 100%
+    );
+}
+
+.icon-button:active {
+    box-shadow: 0 0 0 0 #5f4e66;
+}
+
+.icon-button:hover {
+    background: linear-gradient(to bottom, 
+        rgb(226, 201, 226) 0%, 
+        rgb(183, 226, 240) 100%
+    );
+}
+
+/* Στυλ για το στρογγυλό κουμπί "Έλεγχος" - ΕΝΤΟΝΟ ΠΡΑΣΙΝΟ */
+#checkButton.check-button {
+    border-radius: 50%;
+    width: 60px; 
+    height: 60px;
+    padding: 0; 
+    background-color: #008000; 
+    box-shadow: 0 4px 0 0 #004d00; 
+}
+
+#checkButton.check-button:active {
+    box-shadow: 0 0 0 0 #004d00;
+}
+
+/* Στυλ για τα SVG εικονίδια μέσα στα κουμπιά */
+.button-icon {
+    fill: #800080; 
+    width: 25px;
+    height: 25px;
+}
+
+/* Εικονίδιο Check - Λευκό */
+#checkButton.check-button .button-icon {
+    fill: white; 
+    width: 32px; 
+    height: 32px;
+}
+
+/* Εικονίδιο Σπιτάκι (Restart Button) - Γαλάζιο */
+#restartButton .button-icon {
+    fill: #00FFFF; 
+}
+
+/* Εικονίδιο Δεξί Βέλος (Next Button) - Κίτρινο */
+#nextButton .button-icon {
+    fill: #FFFF00; 
+}
+
+/* Εικονίδιο Επανάληψη (Reset Button) - Πορτοκαλί */
+#resetButton .button-icon {
+    fill: #FFA500; 
+}
+
+
+/* 3D Στυλ για τα Help Buttons */
+.help-buttons-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.help-button {
+    padding: 10px 15px;
+    font-size: 0.9em;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    font-weight: bold;
+    box-shadow: 0 4px 0 0 #666; 
+    margin-bottom: 4px;
+    transition: all 0.1s ease;
+}
+
+.help-button:active {
+    box-shadow: 0 0 0 0 #666;
+    transform: translateY(4px);
+}
+
+#helpImageContainer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+#helpImage {
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+.hidden {
+    display: none;
+}
+
+.background-buttons {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bg-button {
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.bg-button img {
+    width: 100%;
+    height: 100%;
+}
+
+.music-button {
+    width: 60px; 
+    height: 40px; 
+    background: linear-gradient(to bottom, 
+        rgba(216, 191, 216, 0.9) 0%,  
+        rgba(173, 216, 230, 0.9) 100%  
+    );
+    border-radius: 10px; 
+    border: 2px solid #333; 
+    cursor: pointer;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    padding: 0; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.music-button svg {
+    width: 25px; 
+    height: 25px;
+    fill: #333; 
+}
+
+.instructions-button-container {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 15;
+}
+
+.instructions-button {
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    cursor: pointer;
+    background-color: white;
+    color: #333;
+    border-radius: 8px;
+    border: 3px solid #800080; 
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.instructions-button:hover {
+    background-color: #800080;
+    color: white;
+}
+
+/* ------------------------------------------- */
+/* ΧΡΩΜΑΤΑ ΓΡΑΜΜΑΤΩΝ ΝΟΤΩΝ                    */
+/* ------------------------------------------- */
+
+/* Ντο: Κόκκινο */
+#do {
+    color: #FF0000; 
+}
+
+/* Ρε: Πορτοκαλί */
+#re {
+    color: #FFA500; 
+}
+
+/* Μι: Κίτρινο */
+#mi {
+    color: #FFFF00; 
+    /* Επειδή το κίτρινο είναι πολύ ανοιχτό, προσθέτουμε σκιά για καλύτερη αναγνωσιμότητα */
+    text-shadow: 1px 1px 2px #333; 
+}
+
+/* Φα: Πράσινο */
+#fa {
+    color: #008000; 
+}
+
+/* Σολ: Γαλάζιο */
+#sol {
+    color: #00FFFF; /* Κανονικό Γαλάζιο (Cyan) */
+}
+
+/* Λα: Μπλε */
+#la {
+    color: #0000FF; 
+}
+
+/* Σι: Μωβ */
+#si {
+    color: #800080; 
+}
+
+/* ------------------------------------------- */
+/* Εφέ Αστεριών Πανηγυρισμού                  */
+/* ------------------------------------------- */
+
+#confetti-container {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    overflow: hidden; 
+    z-index: 9999; 
+}
+
+.star-confetti {
+    position: absolute;
+    width: 15px; 
+    height: 15px;
+    background-color: gold; 
+    /* Δημιουργεί το σχήμα του αστεριού */
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    opacity: 0; 
+    /* Ενημερωμένο animation για πτώση (μεγαλύτερη διάρκεια, ease-in) */
+    animation: confetti-fall 3s ease-in forwards; 
+    filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.7)); 
+}
+
+/* Keyframe Animation για την πτώση των αστεριών */
+@keyframes confetti-fall {
+    0% {
+        /* Ξεκινάει από την αρχική θέση (πάνω) */
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.8; 
+    }
+    100% {
+        /* Πέφτει 20% κάτω από την οθόνη, περιστρέφεται και εξαφανίζεται */
+        transform: translateY(120vh) rotate(1080deg) scale(0.7); 
+        opacity: 0; 
+    }
+}
+
+/* ------------------------------------------- */
+/* ΑΡΙΘΜΗΣΗ ΑΣΚΗΣΕΩΝ (ΝΕΑ ΠΡΟΣΘΗΚΗ)           */
+/* ------------------------------------------- */
+
+#exercise-info {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #800080; /* Βυσσινί χρώμα */
+    margin-bottom: 15px;
+    padding: 5px 10px;
+    border: 2px solid #800080;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.9); /* Λευκό με ελαφριά διαφάνεια */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    /* Καταργούμε την γενική σκιά κειμένου */
+    text-shadow: none; 
+}
+
+#exercise-number {
+    color: #FF0000; /* Κόκκινο για τον τρέχοντα αριθμό */
+}

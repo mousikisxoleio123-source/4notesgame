@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Μουσικό Παιχνίδι</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="logo-container">
+        <img src="favicon.png" alt="Λογότυπο" id="logo-image">
+    </div>
+
+    <div class="background-buttons">
+        <button id="bg1" class="bg-button"><img src="fonto1.png" alt="Φόντο 1"></button>
+        <button id="bg2" class="bg-button"><img src="fonto2.png" alt="Φόντο 2"></button>
+        <button id="bg3" class="bg-button"><img src="fonto3.png" alt="Φόντο 3"></button>
+        <button id="bg4" class="bg-button"><img src="fonto4.png" alt="Φόντο 4"></button>
+        
+        <button id="musicToggle" class="music-button">
+            <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pauseIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+        </button>
+    </div>
+
+    <div id="app-logo-container">
+        <img src="4noteslog.png" alt="Λογότυπο 4Notes" id="app-logo">
+    </div>
+
+    <div class="game-container">
+        <div id="exercise-info">
+            Άσκηση <span id="exercise-number">1</span> / <span id="total-exercises">35</span>
+        </div>
+        
+        <div class="image-frame">
+            <img id="noteImage" src="" alt="Μουσικό Πεντάγραμμο">
+        </div>
+        
+        <div class="note-buttons-container">
+            <button class="note-button" id="do">Ντο</button>
+            <button class="note-button" id="re">Ρε</button>
+            <button class="note-button" id="mi">Μι</button>
+            <button class="note-button" id="fa">Φα</button>
+            <button class="note-button" id="sol">Σολ</button>
+            <button class="note-button" id="la">Λα</button>
+            <button class="note-button" id="si">Σι</button>
+        </div>
+
+        <div class="action-buttons-container">
+            <button id="restartButton" class="action-button icon-button" title="Από την αρχή">
+                <svg viewBox="0 0 24 24" class="button-icon">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+            </button>
+            
+            <button id="checkButton" class="action-button icon-button check-button" title="Έλεγχος">
+                <svg viewBox="0 0 24 24" class="button-icon">
+                    <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>
+                </svg>
+            </button>
+            
+            <div class="right-aligned-buttons">
+                <button id="resetButton" class="action-button icon-button" title="Ξανά">
+                    <svg viewBox="0 0 24 24" class="button-icon">
+                        <path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26l1.41-1.41C6.34 16.59 6 15.38 6 14c0-3.31 2.69-6 6-6zm6.76 1.74l-1.41 1.41C17.66 9.41 18 10.62 18 12c0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/>
+                    </svg>
+                </button>
+                <button id="nextButton" class="action-button icon-button" title="Επόμενο">
+                    <svg viewBox="0 0 24 24" class="button-icon">
+                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="help-buttons-container">
+            <button id="linesButton" class="help-button">Νότες γραμμών</button>
+            <button id="spacesButton" class="help-button">Νότες διαστημάτων</button>
+        </div>
+    </div>
+    
+    <div class="instructions-button-container">
+        <a href="instructions.html" class="instructions-button">Οδηγίες</a>
+    </div>
+
+    <div id="helpImageContainer" class="hidden">
+        <img id="helpImage" src="" alt="Εικόνα βοήθειας">
+    </div>
+
+    <div id="confetti-container"></div> 
+
+    <audio id="successSound" src="win.mp3"></audio>
+    <audio id="failSound" src="fail.mp3"></audio>
+    <audio id="backgroundMusic" src="Mozart.mp3" loop></audio>
+    <audio id="noteClickSound" src="note-click.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
